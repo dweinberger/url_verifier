@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Real Domain",
+  "short_name": "Real Domain",
+  "version": "1.4.5",
+  "description": "Right-click a link on any site to reveal its real domain (registrable domain) using a local Public Suffix List.",
+  "permissions": ["contextMenus", "scripting", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Real Domain — Test" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
